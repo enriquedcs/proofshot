@@ -5,6 +5,80 @@ You capture a region, a window or the whole screen, mark it up, and copy or save
 
 > "ProofShot" is a working name and is easy to change (`productName` in `package.json`).
 
+## Install the beta
+
+ProofShot is in beta. Thanks for helping test it! The builds are **not signed yet**, so macOS and Windows will warn you
+the first time you open the app. That is expected; the steps below get you past it.
+
+### 1. Download
+
+Open the [**Releases**](../../releases) page, pick the newest version, and download the file for your computer
+from **Assets**:
+
+| Your computer | File |
+| --- | --- |
+| Mac with Apple Silicon (M1, M2, M3, M4…) | `ProofShot-<version>-mac-arm64.dmg` |
+| Mac with an Intel processor | `ProofShot-<version>-mac-x64.dmg` |
+| Windows, installed like a normal app (recommended) | `ProofShot-Setup-<version>.exe` |
+| Windows, no install (runs from any folder or USB stick) | `ProofShot-<version>-portable.exe` |
+
+Not sure which Mac you have? Apple menu > **About This Mac**: "Chip: Apple M…" means Apple Silicon, "Processor: Intel" means Intel.
+
+### 2. Install on macOS
+
+1. Open the `.dmg` and drag **ProofShot** into **Applications**.
+2. Open ProofShot from Applications. macOS says it can't check the app for malicious software. Click **Done** (or **Cancel**).
+3. Open **System Settings > Privacy & Security**, scroll down to the message about ProofShot, and click **Open Anyway**.
+   Confirm with your password or Touch ID, then click **Open**. You only do this once.
+   - On macOS 14 (Sonoma) or older you can instead right-click ProofShot in Applications, choose **Open**, then **Open** again.
+   - If macOS says **"ProofShot is damaged and can't be opened"**, the download was quarantined. Run this in Terminal, then open it again:
+     ```bash
+     xattr -dr com.apple.quarantine /Applications/ProofShot.app
+     ```
+4. **Allow screen recording.** The first time you capture, macOS asks for permission. Click **Open System Settings**, turn on
+   **ProofShot** under **Privacy & Security > Screen & System Audio Recording**, then **quit ProofShot and open it again**
+   (the permission only takes effect after a restart). Until you do this, captures come out blank or show only the desktop.
+5. Microphone permission is asked only if you turn on narration for a recording.
+
+ProofShot lives in the **menu bar** (top right of the screen). Its icon gives you every capture option.
+
+### 3. Install on Windows
+
+1. Run `ProofShot-Setup-<version>.exe` (or the portable `.exe`).
+2. If **"Windows protected your PC"** (SmartScreen) appears, click **More info**, then **Run anyway**.
+   Some antivirus tools may also ask; choose to allow it.
+3. In the installer, choose who to install for and where, then **Install**. ProofShot is added to the Start menu.
+   The portable `.exe` skips this and opens straight away.
+
+ProofShot lives in the **system tray** (bottom right, next to the clock; it may be hidden under the **^** arrow).
+Click the icon for the capture panel, right-click it for the menu.
+
+To uninstall: **Settings > Apps > Installed apps > ProofShot > Uninstall**. For the portable version, just delete the `.exe`.
+
+### 4. Use it
+
+- **Capture a region:** press **⌘ ⌥ S** (Mac) or **Ctrl Alt S** (Windows), drag over the area, and let go.
+  Click once instead of dragging to grab the whole screen. **Esc** cancels.
+- **Capture a window or the full screen, or record video:** open the capture panel (from the menu bar / tray icon),
+  choose **Image** or **Video**, pick **Region**, **Window** or **Full screen**, and press the capture button.
+  Set a delay of 3, 5 or 10 seconds if you need to open a menu or hover first.
+- **Record the screen:** press **⌘ ⌥ V** / **Ctrl Alt V** to start, and the same keys (or **Stop** on the small control bar) to stop.
+- **Annotate:** each capture opens in the editor and is copied to the clipboard. Add arrows, boxes, text, numbered steps,
+  or blur sensitive data, then **Copy** and paste it into your bug report, or **Save**.
+- Captures are saved in **Pictures/ProofShot**. The panel's **Captures folder** button opens it.
+
+The full list of features and editor shortcuts is in [Features](#features-v01) and [Shortcuts](#shortcuts) below.
+
+### 5. Report a bug or idea
+
+Open the [**Issues**](../../issues) tab, click **New issue**, and choose **Bug report**. Please include:
+
+- the ProofShot version (from the file name you downloaded) and your OS and version,
+- the steps to reproduce, what you expected, and what happened,
+- a screenshot or short recording (you can make it with ProofShot), and your number of monitors and display scaling if it is about capturing.
+
+If you don't have access to the GitHub repository, send the same details to the person who invited you to the beta.
+
 ## Features (v0.1)
 
 **Capture**
@@ -67,8 +141,24 @@ npm run dist:mac   # .dmg for Apple Silicon and Intel (run on a Mac)
 npm run dist:win   # NSIS installer + portable .exe (run on Windows)
 ```
 
-Output goes to `dist/`. Builds are unsigned for now: on macOS, right-click the app and choose **Open** the first time;
-on Windows, SmartScreen may ask you to confirm. Signing and notarization can be added later.
+Output goes to `dist/`. Builds are unsigned for now; signing and notarization can be added later.
+
+### Automatic builds and releases
+
+The [Build workflow](.github/workflows/build.yml) builds the macOS `.dmg` files and the Windows installer and portable `.exe`
+on GitHub Actions:
+
+- **Every pull request and push to `main`:** the files are attached to the workflow run (Actions tab > the run > **Artifacts**) for 14 days.
+- **Publishing a release:** bump `version` in `package.json`, commit, then push a matching tag:
+
+  ```bash
+  git tag v0.2.0
+  git push origin v0.2.0
+  ```
+
+  The workflow builds both platforms and creates a GitHub Release with the four files attached.
+  A tag with a hyphen, such as `v0.2.0-beta.1`, is marked as a pre-release. The build fails if the tag
+  doesn't match the version in `package.json`.
 
 ## Project layout
 

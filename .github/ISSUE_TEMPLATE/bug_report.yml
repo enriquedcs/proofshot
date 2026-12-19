@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in ProofShot doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for testing ProofShot! A screenshot or short recording of the problem helps a lot (you can make one with ProofShot).
+  - type: input
+    id: version
+    attributes:
+      label: ProofShot version
+      description: The version in the file name you downloaded, for example 0.1.0.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows (installer)
+        - Windows (portable .exe)
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version
+      placeholder: e.g. macOS 15.2, Windows 11 24H2
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Press Ctrl+Alt+S
+        2. Drag over a region
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Paste or drag screenshots and recordings here.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Number of monitors, display scaling, whether it happens every time, etc.
