@@ -1,0 +1,52 @@
+{
+  "name": "proofshot",
+  "productName": "ProofShot",
+  "version": "0.1.0",
+  "description": "A simple, open source screenshot and screen recording tool for testers. Capture, annotate, share proof.",
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "lint": "node --check src/main/main.js && node --check src/main/preload.js && node --check src/main/settings.js",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.proofshot.desktop",
+    "productName": "ProofShot",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.png",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "ProofShot uses the microphone only when you turn on narration for a screen recording.",
+        "NSScreenCaptureUsageDescription": "ProofShot needs screen access to take screenshots and record your screen."
+      }
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

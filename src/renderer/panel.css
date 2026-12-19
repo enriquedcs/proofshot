@@ -1,0 +1,36 @@
+body { display: flex; flex-direction: column; overflow: hidden; }
+.drag { height: 30px; flex: none; -webkit-app-region: drag; }
+body.win .drag { height: 8px; }
+
+main {
+  flex: 1;
+  display: flex;
+  gap: 18px;
+  padding: 0 22px 10px;
+}
+.left { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.kind { align-self: flex-start; }
+.kind button { padding: 6px 22px; font-weight: 600; }
+
+.row { display: flex; align-items: center; gap: 12px; }
+.row label { width: 44px; color: var(--muted); }
+.toggles { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.toggles[hidden] { display: none; }
+
+.right { width: 128px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.go {
+  width: 112px; height: 112px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5d97ff, #2f5fcf);
+  border: 4px solid #2a3650; color: #fff; font-weight: 700; font-size: 15px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: 0 6px 22px rgba(47, 95, 207, .35);
+}
+.go:hover { filter: brightness(1.08); border-color: #3a4a6d; }
+.go .dot { width: 14px; height: 14px; border: 2px solid #fff; border-radius: 3px; }
+body.video .go { background: radial-gradient(circle at 35% 30%, #ff7a7c, #d93638); box-shadow: 0 6px 22px rgba(217, 54, 56, .35); }
+body.video .go .dot { border-radius: 50%; background: #fff; }
+.hint { min-height: 18px; }
+
+footer {
+  display: flex; justify-content: space-between; padding: 6px 12px; border-top: 1px solid var(--line); background: var(--bg-2);
+}

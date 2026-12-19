@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>ProofShot</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="drag"></div>
+  <main>
+    <section class="left">
+      <div class="seg kind" id="kind">
+        <button data-kind="image" class="on">Image</button>
+        <button data-kind="video">Video</button>
+      </div>
+
+      <div class="row">
+        <label>Area</label>
+        <div class="seg" id="mode">
+          <button data-mode="region">Region</button>
+          <button data-mode="window">Window</button>
+          <button data-mode="fullscreen">Full screen</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="delay">Delay</label>
+        <select id="delay">
+          <option value="0">None</option>
+          <option value="3">3 seconds</option>
+          <option value="5">5 seconds</option>
+          <option value="10">10 seconds</option>
+        </select>
+      </div>
+
+      <div class="toggles" data-for="image">
+        <label class="switch"><input type="checkbox" id="openEditor"><span class="knob"></span>Open in editor</label>
+        <label class="switch"><input type="checkbox" id="copy"><span class="knob"></span>Copy to clipboard</label>
+      </div>
+      <div class="toggles" data-for="video" hidden>
+        <label class="switch"><input type="checkbox" id="mic"><span class="knob"></span>Record microphone</label>
+      </div>
+    </section>
+
+    <section class="right">
+      <button id="go" class="go" title="Capture">
+        <span class="dot"></span>
+        <span id="goLabel">Capture</span>
+      </button>
+      <div class="hint"><kbd id="shortcut"></kbd></div>
+    </section>
+  </main>
+  <footer>
+    <button class="ghost" id="openEditorBtn">Open editor</button>
+    <button class="ghost" id="folderBtn">Captures folder</button>
+  </footer>
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file:; media-src 'self' file: blob:">
+  <title>ProofShot Editor</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="group">
+      <button id="newCapture" class="primary" title="New capture (opens the capture panel)">New capture</button>
+    </div>
+    <div class="group tools" id="tools"></div>
+    <div class="group">
+      <button class="ghost icon" id="undo" title="Undo (⌘/Ctrl+Z)">↶</button>
+      <button class="ghost icon" id="redo" title="Redo (⇧⌘/Ctrl+Shift+Z)">↷</button>
+      <button id="copy" title="Copy image (⌘/Ctrl+C)">Copy</button>
+      <button id="save" title="Save (⌘/Ctrl+S)">Save</button>
+      <button id="saveAs" title="Save as… (⇧⌘/Ctrl+Shift+S)">Save as…</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <main id="stage">
+      <div id="canvasWrap" hidden>
+        <canvas id="canvas"></canvas>
+        <textarea id="textInput" spellcheck="false" hidden></textarea>
+      </div>
+      <video id="video" controls hidden></video>
+      <div id="empty">
+        <p>No capture open.</p>
+        <p>Click <b>New capture</b>, use the shortcut, or paste an image with <kbd>⌘/Ctrl</kbd> + <kbd>V</kbd>.</p>
+      </div>
+    </main>
+
+    <aside id="props">
+      <h3>Color</h3>
+      <div class="swatches" id="swatches"></div>
+      <label class="custom">Custom <input type="color" id="colorInput"></label>
+
+      <h3>Line width <span id="widthVal"></span></h3>
+      <input type="range" id="width" min="1" max="20" step="1">
+
+      <h3>Text size <span id="fontVal"></span></h3>
+      <input type="range" id="fontSize" min="12" max="120" step="2">
+
+      <h3>Step number</h3>
+      <div class="stepRow">
+        <span>Next:</span><input type="number" id="nextStep" min="1" max="999">
+      </div>
+
+      <div class="spacer"></div>
+      <div class="selActions" id="selActions" hidden>
+        <button id="deleteSel">Delete selected</button>
+      </div>
+      <div class="fileActions">
+        <button class="ghost" id="showInFolder">Show in folder</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="status">
+      <span id="fileName">—</span>
+      <span id="dims"></span>
+    </div>
+    <div class="zoom">
+      <button class="ghost icon" id="zoomOut" title="Zoom out">−</button>
+      <span id="zoomVal">100%</span>
+      <button class="ghost icon" id="zoomIn" title="Zoom in">+</button>
+      <button class="ghost" id="zoomFit" title="Fit (⌘/Ctrl+0)">Fit</button>
+    </div>
+  </footer>
+  <div class="recentBar">
+    <div class="recentHead">
+      <span>Recent</span>
+      <button class="ghost" id="openFolder">Open folder</button>
+    </div>
+    <div id="recent"></div>
+  </div>
+
+  <div id="toast" hidden></div>
+  <script src="editor.js"></script>
+</body>
+</html>

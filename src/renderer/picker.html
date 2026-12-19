@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Choose a window</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body { display: flex; flex-direction: column; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    h1 { font-size: 15px; margin: 0; }
+    #grid { flex: 1; overflow: auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; align-content: start; }
+    .item { background: var(--bg-2); border: 2px solid transparent; border-radius: var(--radius); padding: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+    .item:hover, .item:focus { border-color: var(--accent); outline: none; }
+    .item .thumb { height: 130px; display: flex; align-items: center; justify-content: center; background: #0d0f13; border-radius: 6px; overflow: hidden; }
+    .item .thumb img { max-width: 100%; max-height: 100%; }
+    .item .name { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+    .item .name img { width: 16px; height: 16px; }
+    .empty { color: var(--muted); padding: 40px; text-align: center; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Choose a window</h1>
+    <button id="cancel">Cancel</button>
+  </header>
+  <div id="grid"><div class="empty">Loading windows…</div></div>
+  <script src="picker.js"></script>
+</body>
+</html>
